@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "Efhamni",
+    "slug": "efhamni",
+    "scheme": "efhamni",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.efhamni.app"
+    },
+    "android": {
+      "package": "com.efhamni.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#FAF9F5"
+      }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-// Progress: links to the daily check-in.
+// Progress: links to the daily check-in and the observation journal.
 
 import React from 'react';
 import { useApp } from '../../context/AppContext';
@@ -16,6 +16,10 @@ export default function ProgressScreen({ navigation }) {
       <Card color={colors.lavender} onPress={() => navigation.navigate('Checkin')}>
         <Heading>💬 Daily check-in</Heading>
         <Small>Note how today went and what helped.</Small>
+      </Card>
+      <Card color={colors.butter} onPress={() => navigation.navigate('Observations')}>
+        <Heading>📝 Observation journal</Heading>
+        <Small>Small moments worth remembering</Small>
       </Card>
     </Screen>
   );

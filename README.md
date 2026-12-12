@@ -1,19 +1,19 @@
-# Efhamni: week 4 snapshot (12 – 18 Oct)
+# Efhamni: week 5 snapshot (19 – 25 Oct)
 
 > **This is a reconstructed snapshot, not the original history.**
 > It was made on 11 December 2026 from the finished app on `main` (commit `04d3e0b`), which was
 > committed in one go. It shows the code as [the team plan](docs/TEAM_PLAN.md) has it at the end
-> of week 4. Switch branch to `week-01` ... `week-12` to see other weeks; the finished app is on `main`.
+> of week 5. Switch branch to `week-01` ... `week-12` to see other weeks; the finished app is on `main`.
 
 **Efhamni** (افهمني, "understand me") is a mobile app for parents and caregivers of autistic
 children, built with React Native (Expo) and Supabase.
 
-## Planned for week 4
+## Planned for week 5
 
-- **Member A:** Daily check-in
-- **Member B:** Now & next board, Routine finished
-- **Member C:** `routine_runs`, `checkins`
-- **Demo at the end of the week:** A child runs a routine step by step
+- **Member A:** Observation journal
+- **Member B:** Today dashboard
+- **Member C:** `specialists`, `services`, Find a specialist
+- **Demo at the end of the week:** Today shows the day's routines and check-in
 
 ## What works in this snapshot
 
@@ -28,6 +28,9 @@ children, built with React Native (Expo) and Supabase.
 - Week 3: Routines: list, view, create, edit and delete, with picture steps (`routines`, `routine_steps`)
 - Week 4: Running a routine step by step on the Now & next board, then the "All done" screen (`routine_runs`)
 - Week 4: Daily check-in (`checkins`), opened from the Progress tab
+- Week 5: Observation journal: add, edit and delete notes (`observations`)
+- Week 5: Today dashboard: today's routines and the check-in (the corner button signs out until Settings arrives)
+- Week 5: Care tab: find a specialist by name, profession and online or in person (`specialists`, `services`, with sample specialists in the demo data)
 
 ## Running it
 

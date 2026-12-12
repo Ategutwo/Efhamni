@@ -25,8 +25,10 @@ import SetupScreen from '../screens/setup/SetupScreen';
 
 // Tabs (a tab that is not built yet shows 'coming soon')
 import ComingSoonScreen from '../screens/ComingSoonScreen';
+import TodayScreen from '../screens/today/TodayScreen';
 import RoutinesScreen from '../screens/routines/RoutinesScreen';
 import ProgressScreen from '../screens/progress/ProgressScreen';
+import SpecialistsScreen from '../screens/care/SpecialistsScreen';
 
 // Routines
 import RoutineDetailScreen from '../screens/routines/RoutineDetailScreen';
@@ -36,6 +38,8 @@ import RoutineDoneScreen from '../screens/routines/RoutineDoneScreen';
 
 // Progress
 import CheckinScreen from '../screens/progress/CheckinScreen';
+import ObservationsScreen from '../screens/progress/ObservationsScreen';
+import ObservationEditorScreen from '../screens/progress/ObservationEditorScreen';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -77,11 +81,11 @@ function MainTabs() {
         ),
       })}
     >
-      <Tab.Screen name="Today" component={ComingSoonScreen} />
+      <Tab.Screen name="Today" component={TodayScreen} options={{ headerShown: false }} />
       <Tab.Screen name="Routines" component={RoutinesScreen} />
       <Tab.Screen name="Progress" component={ProgressScreen} />
       <Tab.Screen name="Learn" component={ComingSoonScreen} />
-      <Tab.Screen name="Care" component={ComingSoonScreen} options={{ title: 'Find a specialist', tabBarLabel: 'Care' }} />
+      <Tab.Screen name="Care" component={SpecialistsScreen} options={{ title: 'Find a specialist', tabBarLabel: 'Care' }} />
     </Tab.Navigator>
   );
 }
@@ -118,6 +122,8 @@ export default function AppNavigator() {
             <Stack.Screen name="RoutineDone" component={RoutineDoneScreen} options={{ title: 'All done', headerBackVisible: false }} />
 
             <Stack.Screen name="Checkin" component={CheckinScreen} options={{ title: 'Daily check-in' }} />
+            <Stack.Screen name="Observations" component={ObservationsScreen} options={{ title: 'Observation journal' }} />
+            <Stack.Screen name="ObservationEditor" component={ObservationEditorScreen} options={{ title: 'Observation' }} />
           </>
         )}
       </Stack.Navigator>

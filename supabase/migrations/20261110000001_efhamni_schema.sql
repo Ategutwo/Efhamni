@@ -81,6 +81,37 @@ create table checkins (
   unique (child_id, checkin_date)
 );
 
+-- A short note about something the parent noticed.
+create table observations (
+  id          uuid primary key default gen_random_uuid(),
+  child_id    uuid not null references children (id) on delete cascade,
+  title       text,
+  category    text not null,
+  body        text not null,
+  happened_at timestamptz not null default now()
+);
+
+-- Specialists families can book. Everyone who is signed in can read them.
+create table specialists (
+  id              uuid primary key default gen_random_uuid(),
+  name            text not null,
+  profession      text not null,
+  bio             text,
+  city            text,
+  languages       text[] not null default '{}',
+  works_online    boolean not null default true,
+  works_in_person boolean not null default true
+);
+
+-- What a specialist offers, e.g. "First assessment, 60 minutes, online".
+create table services (
+  id               uuid primary key default gen_random_uuid(),
+  specialist_id    uuid not null references specialists (id) on delete cascade,
+  title            text not null,
+  duration_minutes int not null,
+  mode             text not null check (mode in ('online', 'in_person'))
+);
+
 
 -- -----------------------------------------------------------------------------
 -- 2. HELPER FUNCTIONS FOR THE SECURITY RULES
@@ -119,6 +150,9 @@ alter table routines       enable row level security;
 alter table routine_steps  enable row level security;
 alter table routine_runs   enable row level security;
 alter table checkins       enable row level security;
+alter table observations   enable row level security;
+alter table specialists    enable row level security;
+alter table services       enable row level security;
 
 -- Your own profile.
 create policy "own profile" on profiles for all to authenticated
@@ -140,6 +174,13 @@ create policy "own routine runs" on routine_runs for all to authenticated
 
 create policy "own checkins" on checkins for all to authenticated
   using (is_my_child(child_id)) with check (is_my_child(child_id));
+
+create policy "own observations" on observations for all to authenticated
+  using (is_my_child(child_id)) with check (is_my_child(child_id));
+
+-- Shared, read-only lists. Only the database admin adds to these.
+create policy "read specialists" on specialists for select to authenticated using (true);
+create policy "read services" on services for select to authenticated using (true);
 
 -- Let signed-in users use the tables (RLS above still limits which rows).
 grant usage on schema public to authenticated;

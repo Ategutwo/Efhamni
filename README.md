@@ -1,21 +1,21 @@
-# Efhamni: week 9 snapshot (16 – 22 Nov)
+# Efhamni: week 10 snapshot (23 – 29 Nov)
 
 > **This is a reconstructed snapshot, not the original history.**
 > It was made on 11 December 2026 from the finished app on `main` (commit `04d3e0b`), which was
 > committed in one go. It shows the code as [the team plan](docs/TEAM_PLAN.md) has it at the end
-> of week 9. Switch branch to `week-01` ... `week-12` to see other weeks; the finished app is on `main`.
+> of week 10. Switch branch to `week-01` ... `week-12` to see other weeks; the finished app is on `main`.
 
 **Efhamni** (افهمني, "understand me") is a mobile app for parents and caregivers of autistic
 children, built with React Native (Expo) and Supabase.
 
-## Planned for week 9
+## Planned for week 10
 
-- **Member A:** Empty and error states, own screens
-- **Member B:** Empty and error states, own screens
-- **Member C:** Second-family security test: no data leaks between families
-- **Demo at the end of the week:** Every screen with no data and with bad input
+- **Member A:** Testing on Android and iPhone
+- **Member B:** Testing on Android and iPhone
+- **Member C:** Testing with a hosted Supabase project
+- **Demo at the end of the week:** Bug list closed
 
-No new app code this week. This week of the plan is checking empty and error states and testing that families cannot see each other's data. The empty and error messages are already part of each screen. The code is the same as in week 8.
+No new app code this week. This week of the plan is testing on Android, iPhone and a hosted Supabase project. Testing adds no code to this repo. The code is the same as in week 8.
 
 ## What works in this snapshot
 

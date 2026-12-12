@@ -1,10 +1,10 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Body, Small, Title } from '../../components/ui';
+import { Body, Button, Small, Title } from '../../components/ui';
 import { colors, spacing } from '../../theme';
 
-export default function WelcomeScreen() {
+export default function WelcomeScreen({ navigation }) {
   return (
     <SafeAreaView style={styles.page}>
       <View style={styles.hero}>
@@ -14,6 +14,11 @@ export default function WelcomeScreen() {
         <Body style={styles.tagline}>
           A little structure for every day. Plan routines, notice progress and find support for your child.
         </Body>
+      </View>
+
+      <View style={styles.actions}>
+        <Button title="Create account" onPress={() => navigation.navigate('SignUp')} />
+        <Button title="Sign in" variant="secondary" onPress={() => navigation.navigate('SignIn')} />
       </View>
     </SafeAreaView>
   );
@@ -26,4 +31,5 @@ const styles = StyleSheet.create({
   name: { fontSize: 40 },
   meaning: { fontStyle: 'italic' },
   tagline: { textAlign: 'center', marginTop: spacing.md, color: colors.textSecondary },
+  actions: { gap: spacing.md },
 });

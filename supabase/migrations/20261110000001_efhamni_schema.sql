@@ -3,6 +3,7 @@
 --
 -- One file, read top to bottom:
 --   1. Tables
+--   2. Row Level Security (who can see and change which rows)
 -- =============================================================================
 
 
@@ -30,3 +31,27 @@ create table children (
   priorities       text[] not null default '{}',  -- up to three focus areas
   created_at       timestamptz not null default now()
 );
+
+
+-- -----------------------------------------------------------------------------
+-- 2. ROW LEVEL SECURITY
+--
+-- With RLS on, a table returns nothing until a policy allows it.
+-- "using"      decides which existing rows you can see, change or delete.
+-- "with check" decides which new or changed rows you are allowed to save.
+-- -----------------------------------------------------------------------------
+
+alter table profiles       enable row level security;
+alter table children       enable row level security;
+
+-- Your own profile.
+create policy "own profile" on profiles for all to authenticated
+  using (id = auth.uid()) with check (id = auth.uid());
+
+-- Your own children.
+create policy "own children" on children for all to authenticated
+  using (parent_id = auth.uid()) with check (parent_id = auth.uid());
+
+-- Let signed-in users use the tables (RLS above still limits which rows).
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;

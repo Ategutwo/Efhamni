@@ -1,21 +1,21 @@
-# Efhamni: week 10 snapshot (23 – 29 Nov)
+# Efhamni: week 11 snapshot (30 Nov – 6 Dec)
 
 > **This is a reconstructed snapshot, not the original history.**
 > It was made on 11 December 2026 from the finished app on `main` (commit `04d3e0b`), which was
 > committed in one go. It shows the code as [the team plan](docs/TEAM_PLAN.md) has it at the end
-> of week 10. Switch branch to `week-01` ... `week-12` to see other weeks; the finished app is on `main`.
+> of week 11. Switch branch to `week-01` ... `week-12` to see other weeks; the finished app is on `main`.
 
 **Efhamni** (افهمني, "understand me") is a mobile app for parents and caregivers of autistic
 children, built with React Native (Expo) and Supabase.
 
-## Planned for week 10
+## Planned for week 11
 
-- **Member A:** Testing on Android and iPhone
-- **Member B:** Testing on Android and iPhone
-- **Member C:** Testing with a hosted Supabase project
-- **Demo at the end of the week:** Bug list closed
+- **Member A:** Report: family and progress chapters
+- **Member B:** Report: routines and learning chapters
+- **Member C:** Report: database and security chapters
+- **Demo at the end of the week:** Draft report
 
-No new app code this week. This week of the plan is testing on Android, iPhone and a hosted Supabase project. Testing adds no code to this repo. The code is the same as in week 8.
+No new app code this week. This week of the plan is writing the report. The report is not part of this repo. The code is the same as in week 8.
 
 ## What works in this snapshot
 

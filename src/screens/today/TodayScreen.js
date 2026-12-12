@@ -1,4 +1,4 @@
-// The home screen: today's routines and the daily check-in.
+// The home screen: today's routines, the daily check-in and the next appointment.
 
 import React, { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -7,7 +7,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { supabase } from '../../lib/supabase';
 import { useApp } from '../../context/AppContext';
-import { formatDate, greeting, todayString } from '../../lib/dates';
+import { formatDate, formatTime, greeting, todayString } from '../../lib/dates';
 import {
   Body,
   Button,
@@ -27,6 +27,7 @@ export default function TodayScreen({ navigation }) {
   const [routines, setRoutines] = useState([]);
   const [runs, setRuns] = useState([]);
   const [checkedIn, setCheckedIn] = useState(false);
+  const [appointment, setAppointment] = useState(null);
 
   // Reload every time this screen comes into view, so it is never out of date.
   useFocusEffect(
@@ -64,9 +65,21 @@ export default function TodayScreen({ navigation }) {
       .eq('checkin_date', today)
       .maybeSingle();
 
+    // The next booked appointment.
+    const appointmentResult = await supabase
+      .from('appointments')
+      .select('id, starts_at, specialists(name), services(title, mode)')
+      .eq('child_id', child.id)
+      .eq('status', 'booked')
+      .gte('starts_at', new Date().toISOString())
+      .order('starts_at')
+      .limit(1)
+      .maybeSingle();
+
     setRoutines(routinesResult.data);
     setRuns(runsResult.data || []);
     setCheckedIn(checkinResult.data !== null);
+    setAppointment(appointmentResult.data);
   }
 
   function runFor(routine) {
@@ -164,6 +177,24 @@ export default function TodayScreen({ navigation }) {
             <Small>{checkedIn ? 'Done for today' : 'How did today go?'}</Small>
           </Card>
         </View>
+
+        {/* Next appointment */}
+        <Heading>Upcoming appointment</Heading>
+        {appointment ? (
+          <Card onPress={() => navigation.navigate('Appointments')}>
+            <Small>
+              {formatDate(appointment.starts_at)} · {formatTime(appointment.starts_at)}
+            </Small>
+            <Heading>{appointment.services.title}</Heading>
+            <Small>
+              {appointment.specialists.name} · {appointment.services.mode === 'online' ? 'Online' : 'In person'}
+            </Small>
+          </Card>
+        ) : (
+          <Card onPress={() => navigation.navigate('Care')}>
+            <Body>Nothing booked. Find a specialist →</Body>
+          </Card>
+        )}
       </Screen>
     </SafeAreaView>
   );

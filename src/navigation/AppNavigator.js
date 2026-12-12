@@ -23,11 +23,11 @@ import SignUpScreen from '../screens/auth/SignUpScreen';
 import ForgotPasswordScreen from '../screens/auth/ForgotPasswordScreen';
 import SetupScreen from '../screens/setup/SetupScreen';
 
-// Tabs (a tab that is not built yet shows 'coming soon')
-import ComingSoonScreen from '../screens/ComingSoonScreen';
+// Tabs
 import TodayScreen from '../screens/today/TodayScreen';
 import RoutinesScreen from '../screens/routines/RoutinesScreen';
 import ProgressScreen from '../screens/progress/ProgressScreen';
+import LearnScreen from '../screens/learn/LearnScreen';
 import SpecialistsScreen from '../screens/care/SpecialistsScreen';
 
 // Routines
@@ -45,10 +45,15 @@ import GoalsScreen from '../screens/progress/GoalsScreen';
 import GoalDetailScreen from '../screens/progress/GoalDetailScreen';
 import GoalEditorScreen from '../screens/progress/GoalEditorScreen';
 
+// Learn
+import ArticleScreen from '../screens/learn/ArticleScreen';
+import SavedArticlesScreen from '../screens/learn/SavedArticlesScreen';
+
 // Care
 import SpecialistScreen from '../screens/care/SpecialistScreen';
 import BookingScreen from '../screens/care/BookingScreen';
 import BookingDoneScreen from '../screens/care/BookingDoneScreen';
+import AppointmentsScreen from '../screens/care/AppointmentsScreen';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -93,7 +98,7 @@ function MainTabs() {
       <Tab.Screen name="Today" component={TodayScreen} options={{ headerShown: false }} />
       <Tab.Screen name="Routines" component={RoutinesScreen} />
       <Tab.Screen name="Progress" component={ProgressScreen} />
-      <Tab.Screen name="Learn" component={ComingSoonScreen} />
+      <Tab.Screen name="Learn" component={LearnScreen} />
       <Tab.Screen name="Care" component={SpecialistsScreen} options={{ title: 'Find a specialist', tabBarLabel: 'Care' }} />
     </Tab.Navigator>
   );
@@ -138,9 +143,13 @@ export default function AppNavigator() {
             <Stack.Screen name="GoalDetail" component={GoalDetailScreen} options={{ title: 'Goal' }} />
             <Stack.Screen name="GoalEditor" component={GoalEditorScreen} options={{ title: 'Goal' }} />
 
+            <Stack.Screen name="Article" component={ArticleScreen} options={{ title: '' }} />
+            <Stack.Screen name="SavedArticles" component={SavedArticlesScreen} options={{ title: 'Saved' }} />
+
             <Stack.Screen name="Specialist" component={SpecialistScreen} options={{ title: 'Specialist' }} />
             <Stack.Screen name="Booking" component={BookingScreen} options={{ title: 'Book appointment' }} />
             <Stack.Screen name="BookingDone" component={BookingDoneScreen} options={{ title: 'Booked', headerBackVisible: false }} />
+            <Stack.Screen name="Appointments" component={AppointmentsScreen} options={{ title: 'Appointments' }} />
           </>
         )}
       </Stack.Navigator>

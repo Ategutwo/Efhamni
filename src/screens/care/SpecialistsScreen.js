@@ -5,11 +5,13 @@ import { useFocusEffect } from '@react-navigation/native';
 import { supabase } from '../../lib/supabase';
 import { PROFESSIONS } from '../../lib/options';
 import { Card, Chips, Field, Heading, Screen, Small, showError } from '../../components/ui';
+import { colors } from '../../theme';
 
 const MODES = ['Any', 'Online', 'In person'];
 
 export default function SpecialistsScreen({ navigation }) {
   const [specialists, setSpecialists] = useState([]);
+  const [upcomingCount, setUpcomingCount] = useState(0);
   const [search, setSearch] = useState('');
   const [profession, setProfession] = useState('All');
   const [mode, setMode] = useState('Any');
@@ -24,7 +26,14 @@ export default function SpecialistsScreen({ navigation }) {
     const specialistsResult = await supabase.from('specialists').select('*').order('name');
     if (specialistsResult.error) return showError(specialistsResult.error);
 
+    const upcomingResult = await supabase
+      .from('appointments')
+      .select('id')
+      .eq('status', 'booked')
+      .gte('starts_at', new Date().toISOString());
+
     setSpecialists(specialistsResult.data);
+    setUpcomingCount(upcomingResult.data?.length || 0);
   }
 
   const shown = specialists.filter((specialist) => {
@@ -39,6 +48,11 @@ export default function SpecialistsScreen({ navigation }) {
 
   return (
     <Screen>
+      <Card color={colors.sage} onPress={() => navigation.navigate('Appointments')}>
+        <Heading>📅 My appointments</Heading>
+        <Small>{upcomingCount === 1 ? '1 coming up' : `${upcomingCount} coming up`}</Small>
+      </Card>
+
       <Field value={search} onChangeText={setSearch} placeholder="Search by name" />
       <Chips options={['All', ...PROFESSIONS]} selected={profession} onChange={setProfession} />
       <Chips options={MODES} selected={mode} onChange={setMode} />

@@ -105,6 +105,24 @@ create table goals (
   created_at    timestamptz not null default now()
 );
 
+-- Guidance articles. Everyone who is signed in can read them.
+create table articles (
+  id              uuid primary key default gen_random_uuid(),
+  title           text not null,
+  summary         text not null,
+  category        text not null,
+  body            text not null,                     -- paragraphs separated by a blank line
+  reading_minutes int not null default 3
+);
+
+-- Articles a parent has saved for later.
+create table saved_articles (
+  user_id    uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  article_id uuid not null references articles (id) on delete cascade,
+  saved_at   timestamptz not null default now(),
+  primary key (user_id, article_id)
+);
+
 -- Specialists families can book. Everyone who is signed in can read them.
 create table specialists (
   id              uuid primary key default gen_random_uuid(),
@@ -185,6 +203,8 @@ alter table routine_runs   enable row level security;
 alter table checkins       enable row level security;
 alter table observations   enable row level security;
 alter table goals          enable row level security;
+alter table articles       enable row level security;
+alter table saved_articles enable row level security;
 alter table specialists    enable row level security;
 alter table services       enable row level security;
 alter table appointments   enable row level security;
@@ -216,12 +236,17 @@ create policy "own observations" on observations for all to authenticated
 create policy "own goals" on goals for all to authenticated
   using (is_my_child(child_id)) with check (is_my_child(child_id));
 
+-- Your own saved articles.
+create policy "own saved articles" on saved_articles for all to authenticated
+  using (user_id = auth.uid()) with check (user_id = auth.uid());
+
 -- Your own appointments, and only for your own children.
 create policy "own appointments" on appointments for all to authenticated
   using (parent_id = auth.uid())
   with check (parent_id = auth.uid() and is_my_child(child_id));
 
 -- Shared, read-only lists. Only the database admin adds to these.
+create policy "read articles" on articles for select to authenticated using (true);
 create policy "read specialists" on specialists for select to authenticated using (true);
 create policy "read services" on services for select to authenticated using (true);
 

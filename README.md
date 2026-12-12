@@ -1,19 +1,19 @@
-# Efhamni: week 6 snapshot (26 Oct – 1 Nov)
+# Efhamni: week 7 snapshot (2 – 8 Nov)
 
 > **This is a reconstructed snapshot, not the original history.**
 > It was made on 11 December 2026 from the finished app on `main` (commit `04d3e0b`), which was
 > committed in one go. It shows the code as [the team plan](docs/TEAM_PLAN.md) has it at the end
-> of week 6. Switch branch to `week-01` ... `week-12` to see other weeks; the finished app is on `main`.
+> of week 7. Switch branch to `week-01` ... `week-12` to see other weeks; the finished app is on `main`.
 
 **Efhamni** (افهمني, "understand me") is a mobile app for parents and caregivers of autistic
 children, built with React Native (Expo) and Supabase.
 
-## Planned for week 6
+## Planned for week 7
 
-- **Member A:** Goals: list, detail, editor
-- **Member B:** This week planner
-- **Member C:** Specialist profile, Book appointment, `booked_times`
-- **Demo at the end of the week:** Book a session; a taken time cannot be booked
+- **Member A:** Progress overview
+- **Member B:** Learn: articles and saved
+- **Member C:** Appointments: change time and cancel
+- **Demo at the end of the week:** A week of progress at a glance
 
 ## What works in this snapshot
 
@@ -34,6 +34,9 @@ children, built with React Native (Expo) and Supabase.
 - Week 6: Goals: list, detail, create, edit and change status (`goals`)
 - Week 6: This week planner
 - Week 6: Specialist profile and booking; a time that is already taken cannot be booked (`appointments`, `booked_times`)
+- Week 7: Progress overview: the last seven days at a glance
+- Week 7: Learn: guidance articles and saved articles (`articles`, `saved_articles`, with sample articles)
+- Week 7: Appointments: list, change the time, cancel; the next appointment shows on Today
 
 ## Running it
 

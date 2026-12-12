@@ -44,6 +44,11 @@ export default function BookingDoneScreen({ navigation, route }) {
         <Small>For {appointment.children.name}</Small>
       </Card>
 
+      <Button
+        title="See my appointments"
+        // A moved appointment came from the Appointments screen, so just go back to it.
+        onPress={() => (moved ? navigation.goBack() : navigation.replace('Appointments'))}
+      />
       <Button title="Back to today" variant="secondary" onPress={() => navigation.popTo('Main', { screen: 'Today' })} />
     </Screen>
   );

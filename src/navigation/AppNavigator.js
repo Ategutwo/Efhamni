@@ -1,8 +1,10 @@
 // Which screens exist and how you move between them.
 //
-// There are two groups, chosen by who is signed in:
-//   1. Not signed in -> Welcome, Sign in, Create account, Forgot password
-//   2. Signed in     -> five tabs (Today, Routines, Progress, Learn, Care)
+// There are three groups, chosen by who is signed in:
+//   1. Not signed in      -> Welcome, Sign in, Create account, Forgot password
+//   2. Signed in, no child -> Setup
+//   3. Ready              -> five tabs (Today, Routines, Progress, Learn, Care)
+//                            plus the screens those tabs open
 
 import React from 'react';
 import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
@@ -14,14 +16,20 @@ import { useApp } from '../context/AppContext';
 import { Loading } from '../components/ui';
 import { colors } from '../theme';
 
-// Sign in
+// Sign in and setup
 import WelcomeScreen from '../screens/auth/WelcomeScreen';
 import SignInScreen from '../screens/auth/SignInScreen';
 import SignUpScreen from '../screens/auth/SignUpScreen';
 import ForgotPasswordScreen from '../screens/auth/ForgotPasswordScreen';
+import SetupScreen from '../screens/setup/SetupScreen';
 
 // Tabs (a tab that is not built yet shows 'coming soon')
 import ComingSoonScreen from '../screens/ComingSoonScreen';
+import RoutinesScreen from '../screens/routines/RoutinesScreen';
+
+// Routines
+import RoutineDetailScreen from '../screens/routines/RoutineDetailScreen';
+import RoutineEditorScreen from '../screens/routines/RoutineEditorScreen';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -64,7 +72,7 @@ function MainTabs() {
       })}
     >
       <Tab.Screen name="Today" component={ComingSoonScreen} />
-      <Tab.Screen name="Routines" component={ComingSoonScreen} />
+      <Tab.Screen name="Routines" component={RoutinesScreen} />
       <Tab.Screen name="Progress" component={ComingSoonScreen} />
       <Tab.Screen name="Learn" component={ComingSoonScreen} />
       <Tab.Screen name="Care" component={ComingSoonScreen} options={{ title: 'Find a specialist', tabBarLabel: 'Care' }} />
@@ -73,9 +81,11 @@ function MainTabs() {
 }
 
 export default function AppNavigator() {
-  const { session, loading } = useApp();
+  const { session, profile, children, loading } = useApp();
 
   if (loading) return <Loading />;
+
+  const isSetUp = profile !== null && children.length > 0;
 
   return (
     <NavigationContainer theme={theme}>
@@ -88,10 +98,16 @@ export default function AppNavigator() {
             <Stack.Screen name="SignUp" component={SignUpScreen} options={{ title: 'Create account' }} />
             <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} options={{ title: 'Reset password' }} />
           </>
+        ) : !isSetUp ? (
+          // 2. Signed in, but the family is not set up yet
+          <Stack.Screen name="Setup" component={SetupScreen} options={{ title: 'Set up your family' }} />
         ) : (
-          // 2. Signed in
+          // 3. Ready
           <>
             <Stack.Screen name="Main" component={MainTabs} options={{ headerShown: false }} />
+
+            <Stack.Screen name="RoutineDetail" component={RoutineDetailScreen} options={{ title: 'Routine' }} />
+            <Stack.Screen name="RoutineEditor" component={RoutineEditorScreen} options={{ title: 'Edit routine' }} />
           </>
         )}
       </Stack.Navigator>

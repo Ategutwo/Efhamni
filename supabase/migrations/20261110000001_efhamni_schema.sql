@@ -3,7 +3,12 @@
 --
 -- One file, read top to bottom:
 --   1. Tables
---   2. Row Level Security (who can see and change which rows)
+--   2. Two helper functions used by the security rules
+--   3. Row Level Security (who can see and change which rows)
+--
+-- The app talks to these tables directly with supabase-js, for example:
+--   supabase.from('routines').select('*').eq('child_id', childId)
+-- Row Level Security makes sure a parent only ever gets their own family's rows.
 -- =============================================================================
 
 
@@ -32,9 +37,53 @@ create table children (
   created_at       timestamptz not null default now()
 );
 
+-- A routine such as "Morning routine".
+-- days uses the same numbers as JavaScript's Date.getDay(): 0 = Sunday ... 6 = Saturday.
+create table routines (
+  id         uuid primary key default gen_random_uuid(),
+  child_id   uuid not null references children (id) on delete cascade,
+  title      text not null,
+  start_time text,                                   -- "07:30", or empty for "any time"
+  days       int[] not null default '{0,1,2,3,4,5,6}',
+  created_at timestamptz not null default now()
+);
+
+-- The steps of a routine, in order.
+create table routine_steps (
+  id          uuid primary key default gen_random_uuid(),
+  routine_id  uuid not null references routines (id) on delete cascade,
+  position    int not null,                          -- 0, 1, 2 ...
+  title       text not null,
+  emoji       text not null default '⭐',
+  instruction text
+);
+
 
 -- -----------------------------------------------------------------------------
--- 2. ROW LEVEL SECURITY
+-- 2. HELPER FUNCTIONS FOR THE SECURITY RULES
+-- -----------------------------------------------------------------------------
+
+-- true when the child belongs to the signed-in parent.
+create function is_my_child(check_child_id uuid) returns boolean
+language sql stable as $$
+  select exists (
+    select 1 from children
+    where id = check_child_id and parent_id = auth.uid()
+  );
+$$;
+
+-- true when the routine belongs to one of the signed-in parent's children.
+create function is_my_routine(check_routine_id uuid) returns boolean
+language sql stable as $$
+  select exists (
+    select 1 from routines
+    where id = check_routine_id and is_my_child(child_id)
+  );
+$$;
+
+
+-- -----------------------------------------------------------------------------
+-- 3. ROW LEVEL SECURITY
 --
 -- With RLS on, a table returns nothing until a policy allows it.
 -- "using"      decides which existing rows you can see, change or delete.
@@ -43,6 +92,8 @@ create table children (
 
 alter table profiles       enable row level security;
 alter table children       enable row level security;
+alter table routines       enable row level security;
+alter table routine_steps  enable row level security;
 
 -- Your own profile.
 create policy "own profile" on profiles for all to authenticated
@@ -51,6 +102,13 @@ create policy "own profile" on profiles for all to authenticated
 -- Your own children.
 create policy "own children" on children for all to authenticated
   using (parent_id = auth.uid()) with check (parent_id = auth.uid());
+
+-- Everything that belongs to one of your children.
+create policy "own routines" on routines for all to authenticated
+  using (is_my_child(child_id)) with check (is_my_child(child_id));
+
+create policy "own routine steps" on routine_steps for all to authenticated
+  using (is_my_routine(routine_id)) with check (is_my_routine(routine_id));
 
 -- Let signed-in users use the tables (RLS above still limits which rows).
 grant usage on schema public to authenticated;

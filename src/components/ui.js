@@ -14,6 +14,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { useApp } from '../context/AppContext';
 import { colors, radius, spacing } from '../theme';
 
 // Shows a database or network error to the user.
@@ -198,6 +199,30 @@ export function ProgressBar({ value, total }) {
   return (
     <View style={styles.progressTrack} accessibilityLabel={`${value} of ${total} done`}>
       <View style={[styles.progressFill, { width: `${percent}%` }]} />
+    </View>
+  );
+}
+
+// Lets the parent switch between children. Hidden when there is only one child.
+export function ChildSwitcher() {
+  const { children, child, selectChild } = useApp();
+  if (children.length < 2) return null;
+  return (
+    <View style={[styles.chips, styles.switcher]}>
+      {children.map((c) => {
+        const on = c.id === child?.id;
+        return (
+          <Pressable
+            key={c.id}
+            accessibilityRole="radio"
+            accessibilityState={{ checked: on }}
+            onPress={() => selectChild(c.id)}
+            style={[styles.chip, on && styles.chipOn]}
+          >
+            <Text style={[styles.chipText, on && styles.chipTextOn]}>{c.name}</Text>
+          </Pressable>
+        );
+      })}
     </View>
   );
 }

@@ -58,6 +58,29 @@ create table routine_steps (
   instruction text
 );
 
+-- One row each time a routine is used on a day: how far the child got.
+create table routine_runs (
+  id            uuid primary key default gen_random_uuid(),
+  routine_id    uuid not null references routines (id) on delete cascade,
+  run_date      date not null,
+  step_index    int not null default 0,              -- steps finished or skipped so far
+  skipped_steps int not null default 0,
+  finished      boolean not null default false,
+  note          text,
+  unique (routine_id, run_date)
+);
+
+-- How the day went. One check-in per child per day.
+create table checkins (
+  id           uuid primary key default gen_random_uuid(),
+  child_id     uuid not null references children (id) on delete cascade,
+  checkin_date date not null,
+  feeling      text not null check (feeling in ('settled', 'mixed', 'overwhelmed', 'unsure')),
+  helped       text[] not null default '{}',
+  note         text,
+  unique (child_id, checkin_date)
+);
+
 
 -- -----------------------------------------------------------------------------
 -- 2. HELPER FUNCTIONS FOR THE SECURITY RULES
@@ -94,6 +117,8 @@ alter table profiles       enable row level security;
 alter table children       enable row level security;
 alter table routines       enable row level security;
 alter table routine_steps  enable row level security;
+alter table routine_runs   enable row level security;
+alter table checkins       enable row level security;
 
 -- Your own profile.
 create policy "own profile" on profiles for all to authenticated
@@ -109,6 +134,12 @@ create policy "own routines" on routines for all to authenticated
 
 create policy "own routine steps" on routine_steps for all to authenticated
   using (is_my_routine(routine_id)) with check (is_my_routine(routine_id));
+
+create policy "own routine runs" on routine_runs for all to authenticated
+  using (is_my_routine(routine_id)) with check (is_my_routine(routine_id));
+
+create policy "own checkins" on checkins for all to authenticated
+  using (is_my_child(child_id)) with check (is_my_child(child_id));
 
 -- Let signed-in users use the tables (RLS above still limits which rows).
 grant usage on schema public to authenticated;

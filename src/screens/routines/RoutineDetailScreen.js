@@ -54,6 +54,12 @@ export default function RoutineDetailScreen({ navigation, route }) {
         </Small>
       </View>
 
+      <Button
+        title="Start with Now & next"
+        onPress={() => navigation.navigate('NowAndNext', { routineId })}
+        disabled={routine.routine_steps.length === 0}
+      />
+
       {routine.routine_steps.map((step, index) => (
         <Card key={step.id}>
           <View style={styles.row}>

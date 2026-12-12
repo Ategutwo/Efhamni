@@ -26,10 +26,16 @@ import SetupScreen from '../screens/setup/SetupScreen';
 // Tabs (a tab that is not built yet shows 'coming soon')
 import ComingSoonScreen from '../screens/ComingSoonScreen';
 import RoutinesScreen from '../screens/routines/RoutinesScreen';
+import ProgressScreen from '../screens/progress/ProgressScreen';
 
 // Routines
 import RoutineDetailScreen from '../screens/routines/RoutineDetailScreen';
 import RoutineEditorScreen from '../screens/routines/RoutineEditorScreen';
+import NowAndNextScreen from '../screens/routines/NowAndNextScreen';
+import RoutineDoneScreen from '../screens/routines/RoutineDoneScreen';
+
+// Progress
+import CheckinScreen from '../screens/progress/CheckinScreen';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -73,7 +79,7 @@ function MainTabs() {
     >
       <Tab.Screen name="Today" component={ComingSoonScreen} />
       <Tab.Screen name="Routines" component={RoutinesScreen} />
-      <Tab.Screen name="Progress" component={ComingSoonScreen} />
+      <Tab.Screen name="Progress" component={ProgressScreen} />
       <Tab.Screen name="Learn" component={ComingSoonScreen} />
       <Tab.Screen name="Care" component={ComingSoonScreen} options={{ title: 'Find a specialist', tabBarLabel: 'Care' }} />
     </Tab.Navigator>
@@ -108,6 +114,10 @@ export default function AppNavigator() {
 
             <Stack.Screen name="RoutineDetail" component={RoutineDetailScreen} options={{ title: 'Routine' }} />
             <Stack.Screen name="RoutineEditor" component={RoutineEditorScreen} options={{ title: 'Edit routine' }} />
+            <Stack.Screen name="NowAndNext" component={NowAndNextScreen} options={{ title: 'Now & next' }} />
+            <Stack.Screen name="RoutineDone" component={RoutineDoneScreen} options={{ title: 'All done', headerBackVisible: false }} />
+
+            <Stack.Screen name="Checkin" component={CheckinScreen} options={{ title: 'Daily check-in' }} />
           </>
         )}
       </Stack.Navigator>

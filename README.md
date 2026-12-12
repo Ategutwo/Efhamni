@@ -1,19 +1,19 @@
-# Efhamni: week 3 snapshot (5 – 11 Oct)
+# Efhamni: week 4 snapshot (12 – 18 Oct)
 
 > **This is a reconstructed snapshot, not the original history.**
 > It was made on 11 December 2026 from the finished app on `main` (commit `04d3e0b`), which was
 > committed in one go. It shows the code as [the team plan](docs/TEAM_PLAN.md) has it at the end
-> of week 3. Switch branch to `week-01` ... `week-12` to see other weeks; the finished app is on `main`.
+> of week 4. Switch branch to `week-01` ... `week-12` to see other weeks; the finished app is on `main`.
 
 **Efhamni** (افهمني, "understand me") is a mobile app for parents and caregivers of autistic
 children, built with React Native (Expo) and Supabase.
 
-## Planned for week 3
+## Planned for week 4
 
-- **Member A:** Setup screen, child switching
-- **Member B:** Routine list and editor
-- **Member C:** Routine tables and their security rules
-- **Demo at the end of the week:** A new family sets up and creates a routine
+- **Member A:** Daily check-in
+- **Member B:** Now & next board, Routine finished
+- **Member C:** `routine_runs`, `checkins`
+- **Demo at the end of the week:** A child runs a routine step by step
 
 ## What works in this snapshot
 
@@ -26,6 +26,8 @@ children, built with React Native (Expo) and Supabase.
 - Week 3: First-time family setup: parent name and first child
 - Week 3: Switching between children
 - Week 3: Routines: list, view, create, edit and delete, with picture steps (`routines`, `routine_steps`)
+- Week 4: Running a routine step by step on the Now & next board, then the "All done" screen (`routine_runs`)
+- Week 4: Daily check-in (`checkins`), opened from the Progress tab
 
 ## Running it
 

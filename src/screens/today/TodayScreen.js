@@ -1,4 +1,4 @@
-// The home screen: today's routines, the daily check-in and the next appointment.
+// The home screen: today's routines, the daily check-in, the calm plan and the next appointment.
 
 import React, { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -102,11 +102,11 @@ export default function TodayScreen({ navigation }) {
           </View>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Sign out"
-            onPress={() => supabase.auth.signOut()}
+            accessibilityLabel="Settings"
+            onPress={() => navigation.navigate('Settings')}
             style={styles.iconButton}
           >
-            <Ionicons name="log-out-outline" size={24} color={colors.primary} />
+            <Ionicons name="settings-outline" size={24} color={colors.primary} />
           </Pressable>
         </View>
 
@@ -169,12 +169,17 @@ export default function TodayScreen({ navigation }) {
           </View>
         )}
 
-        {/* Check-in */}
+        {/* Check-in and calm plan */}
         <View style={styles.row}>
           <Card color={colors.lavender} style={styles.flex} onPress={() => navigation.navigate('Checkin')}>
             <Text style={styles.cardEmoji}>{checkedIn ? '✅' : '💬'}</Text>
             <Heading>Daily check-in</Heading>
             <Small>{checkedIn ? 'Done for today' : 'How did today go?'}</Small>
+          </Card>
+          <Card color={colors.blush} style={styles.flex} onPress={() => navigation.navigate('CalmPlan')}>
+            <Text style={styles.cardEmoji}>🍃</Text>
+            <Heading>Calm plan</Heading>
+            <Small>For tough moments</Small>
           </Card>
         </View>
 

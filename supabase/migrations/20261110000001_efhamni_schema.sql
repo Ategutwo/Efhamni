@@ -105,6 +105,18 @@ create table goals (
   created_at    timestamptz not null default now()
 );
 
+-- What to do when things get too much. One calm plan per child.
+create table calm_plans (
+  child_id      uuid primary key references children (id) on delete cascade,
+  warning_signs text[] not null default '{}',
+  what_helps    text[] not null default '{}',
+  calm_places   text[] not null default '{}',
+  words_to_use  text[] not null default '{}',
+  contact_name  text,
+  contact_phone text,
+  updated_at    timestamptz not null default now()
+);
+
 -- Guidance articles. Everyone who is signed in can read them.
 create table articles (
   id              uuid primary key default gen_random_uuid(),
@@ -203,6 +215,7 @@ alter table routine_runs   enable row level security;
 alter table checkins       enable row level security;
 alter table observations   enable row level security;
 alter table goals          enable row level security;
+alter table calm_plans     enable row level security;
 alter table articles       enable row level security;
 alter table saved_articles enable row level security;
 alter table specialists    enable row level security;
@@ -234,6 +247,9 @@ create policy "own observations" on observations for all to authenticated
   using (is_my_child(child_id)) with check (is_my_child(child_id));
 
 create policy "own goals" on goals for all to authenticated
+  using (is_my_child(child_id)) with check (is_my_child(child_id));
+
+create policy "own calm plans" on calm_plans for all to authenticated
   using (is_my_child(child_id)) with check (is_my_child(child_id));
 
 -- Your own saved articles.

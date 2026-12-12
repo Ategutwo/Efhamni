@@ -48,12 +48,19 @@ import GoalEditorScreen from '../screens/progress/GoalEditorScreen';
 // Learn
 import ArticleScreen from '../screens/learn/ArticleScreen';
 import SavedArticlesScreen from '../screens/learn/SavedArticlesScreen';
+import CalmPlanScreen from '../screens/learn/CalmPlanScreen';
+import CalmPlanEditorScreen from '../screens/learn/CalmPlanEditorScreen';
 
 // Care
 import SpecialistScreen from '../screens/care/SpecialistScreen';
 import BookingScreen from '../screens/care/BookingScreen';
 import BookingDoneScreen from '../screens/care/BookingDoneScreen';
 import AppointmentsScreen from '../screens/care/AppointmentsScreen';
+
+// Settings
+import SettingsScreen from '../screens/settings/SettingsScreen';
+import ChildrenScreen from '../screens/settings/ChildrenScreen';
+import ChildEditorScreen from '../screens/settings/ChildEditorScreen';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -145,11 +152,17 @@ export default function AppNavigator() {
 
             <Stack.Screen name="Article" component={ArticleScreen} options={{ title: '' }} />
             <Stack.Screen name="SavedArticles" component={SavedArticlesScreen} options={{ title: 'Saved' }} />
+            <Stack.Screen name="CalmPlan" component={CalmPlanScreen} options={{ title: 'Calm plan' }} />
+            <Stack.Screen name="CalmPlanEditor" component={CalmPlanEditorScreen} options={{ title: 'Edit calm plan' }} />
 
             <Stack.Screen name="Specialist" component={SpecialistScreen} options={{ title: 'Specialist' }} />
             <Stack.Screen name="Booking" component={BookingScreen} options={{ title: 'Book appointment' }} />
             <Stack.Screen name="BookingDone" component={BookingDoneScreen} options={{ title: 'Booked', headerBackVisible: false }} />
             <Stack.Screen name="Appointments" component={AppointmentsScreen} options={{ title: 'Appointments' }} />
+
+            <Stack.Screen name="Settings" component={SettingsScreen} options={{ title: 'Settings' }} />
+            <Stack.Screen name="Children" component={ChildrenScreen} options={{ title: 'Children' }} />
+            <Stack.Screen name="ChildEditor" component={ChildEditorScreen} options={{ title: 'Child profile' }} />
           </>
         )}
       </Stack.Navigator>

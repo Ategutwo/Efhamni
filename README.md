@@ -1,19 +1,19 @@
-# Efhamni: week 7 snapshot (2 – 8 Nov)
+# Efhamni: week 8 snapshot (9 – 15 Nov)
 
 > **This is a reconstructed snapshot, not the original history.**
 > It was made on 11 December 2026 from the finished app on `main` (commit `04d3e0b`), which was
 > committed in one go. It shows the code as [the team plan](docs/TEAM_PLAN.md) has it at the end
-> of week 7. Switch branch to `week-01` ... `week-12` to see other weeks; the finished app is on `main`.
+> of week 8. Switch branch to `week-01` ... `week-12` to see other weeks; the finished app is on `main`.
 
 **Efhamni** (افهمني, "understand me") is a mobile app for parents and caregivers of autistic
 children, built with React Native (Expo) and Supabase.
 
-## Planned for week 7
+## Planned for week 8
 
-- **Member A:** Progress overview
-- **Member B:** Learn: articles and saved
-- **Member C:** Appointments: change time and cancel
-- **Demo at the end of the week:** A week of progress at a glance
+- **Member A:** Settings and child profiles
+- **Member B:** Calm plan and editor
+- **Member C:** Demo family seed (Ahmed, Omar and Noor)
+- **Demo at the end of the week:** Full demo with the demo login
 
 ## What works in this snapshot
 
@@ -37,6 +37,9 @@ children, built with React Native (Expo) and Supabase.
 - Week 7: Progress overview: the last seven days at a glance
 - Week 7: Learn: guidance articles and saved articles (`articles`, `saved_articles`, with sample articles)
 - Week 7: Appointments: list, change the time, cancel; the next appointment shows on Today
+- Week 8: Settings and child profiles
+- Week 8: Calm plan (`calm_plans`)
+- Week 8: The demo family: tap **Try the demo**, or sign in as `demo@efhamni.test` / `Efhamni-demo`
 
 ## Running it
 
@@ -52,4 +55,4 @@ npx expo start              # 4. start the app, then scan the QR code with Expo 
 
 When you switch to another week, run `npx supabase db reset` so the database matches that week.
 
-There is no demo family yet (it arrives in week 8): create an account on the Welcome screen.
+Demo login: `demo@efhamni.test` / `Efhamni-demo` (Ahmed Hassan, with Omar and Noor).

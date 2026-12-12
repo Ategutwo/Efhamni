@@ -1,4 +1,4 @@
-// Guidance articles, plus a link to saved articles.
+// Guidance articles, plus quick links to the calm plan and saved articles.
 
 import React, { useCallback, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -34,6 +34,10 @@ export default function LearnScreen({ navigation }) {
   return (
     <Screen>
       <View style={styles.row}>
+        <Card color={colors.blush} style={styles.flex} onPress={() => navigation.navigate('CalmPlan')}>
+          <Heading>🍃 Calm plan</Heading>
+          <Small>What helps in hard moments</Small>
+        </Card>
         <Card color={colors.butter} style={styles.flex} onPress={() => navigation.navigate('SavedArticles')}>
           <Heading>🔖 Saved</Heading>
           <Small>Articles to read again</Small>

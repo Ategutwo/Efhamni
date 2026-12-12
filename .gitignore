@@ -1,0 +1,17 @@
+node_modules/
+.expo/
+dist/
+web-build/
+android/
+ios/
+
+# Your own keys - never commit them
+.env
+.env.local
+
+# Local Supabase files
+supabase/.branches/
+supabase/.temp/
+
+.DS_Store
+Thumbs.db

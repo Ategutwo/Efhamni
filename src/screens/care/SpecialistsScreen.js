@@ -8,7 +8,7 @@ import { Card, Chips, Field, Heading, Screen, Small, showError } from '../../com
 
 const MODES = ['Any', 'Online', 'In person'];
 
-export default function SpecialistsScreen() {
+export default function SpecialistsScreen({ navigation }) {
   const [specialists, setSpecialists] = useState([]);
   const [search, setSearch] = useState('');
   const [profession, setProfession] = useState('All');
@@ -45,7 +45,7 @@ export default function SpecialistsScreen() {
 
       {shown.length === 0 && <Small>No specialists match. Try fewer filters.</Small>}
       {shown.map((specialist) => (
-        <Card key={specialist.id}>
+        <Card key={specialist.id} onPress={() => navigation.navigate('Specialist', { specialistId: specialist.id })}>
           <Heading>{specialist.name}</Heading>
           <Small>{specialist.profession}</Small>
           <Small>

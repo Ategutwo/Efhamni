@@ -35,11 +35,20 @@ import RoutineDetailScreen from '../screens/routines/RoutineDetailScreen';
 import RoutineEditorScreen from '../screens/routines/RoutineEditorScreen';
 import NowAndNextScreen from '../screens/routines/NowAndNextScreen';
 import RoutineDoneScreen from '../screens/routines/RoutineDoneScreen';
+import WeekPlanScreen from '../screens/routines/WeekPlanScreen';
 
 // Progress
 import CheckinScreen from '../screens/progress/CheckinScreen';
 import ObservationsScreen from '../screens/progress/ObservationsScreen';
 import ObservationEditorScreen from '../screens/progress/ObservationEditorScreen';
+import GoalsScreen from '../screens/progress/GoalsScreen';
+import GoalDetailScreen from '../screens/progress/GoalDetailScreen';
+import GoalEditorScreen from '../screens/progress/GoalEditorScreen';
+
+// Care
+import SpecialistScreen from '../screens/care/SpecialistScreen';
+import BookingScreen from '../screens/care/BookingScreen';
+import BookingDoneScreen from '../screens/care/BookingDoneScreen';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -120,10 +129,18 @@ export default function AppNavigator() {
             <Stack.Screen name="RoutineEditor" component={RoutineEditorScreen} options={{ title: 'Edit routine' }} />
             <Stack.Screen name="NowAndNext" component={NowAndNextScreen} options={{ title: 'Now & next' }} />
             <Stack.Screen name="RoutineDone" component={RoutineDoneScreen} options={{ title: 'All done', headerBackVisible: false }} />
+            <Stack.Screen name="WeekPlan" component={WeekPlanScreen} options={{ title: 'This week' }} />
 
             <Stack.Screen name="Checkin" component={CheckinScreen} options={{ title: 'Daily check-in' }} />
             <Stack.Screen name="Observations" component={ObservationsScreen} options={{ title: 'Observation journal' }} />
             <Stack.Screen name="ObservationEditor" component={ObservationEditorScreen} options={{ title: 'Observation' }} />
+            <Stack.Screen name="Goals" component={GoalsScreen} options={{ title: 'Goals' }} />
+            <Stack.Screen name="GoalDetail" component={GoalDetailScreen} options={{ title: 'Goal' }} />
+            <Stack.Screen name="GoalEditor" component={GoalEditorScreen} options={{ title: 'Goal' }} />
+
+            <Stack.Screen name="Specialist" component={SpecialistScreen} options={{ title: 'Specialist' }} />
+            <Stack.Screen name="Booking" component={BookingScreen} options={{ title: 'Book appointment' }} />
+            <Stack.Screen name="BookingDone" component={BookingDoneScreen} options={{ title: 'Booked', headerBackVisible: false }} />
           </>
         )}
       </Stack.Navigator>

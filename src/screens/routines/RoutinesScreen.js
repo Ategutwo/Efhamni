@@ -41,6 +41,7 @@ export default function RoutinesScreen({ navigation }) {
 
       <View style={styles.row}>
         <Button title="+ New routine" style={styles.flex} onPress={() => navigation.navigate('RoutineEditor')} />
+        <Button title="This week" variant="secondary" style={styles.flex} onPress={() => navigation.navigate('WeekPlan')} />
       </View>
 
       {routines !== null && routines.length === 0 && (
